@@ -1,0 +1,19 @@
+[project]
+name = "AE1"
+version = "0.1.0"
+description = "DataProcessing Pipeline for NHS MSitAE Data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "matplotlib"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["AE1", "AE1.*", "main", "main.*"]
