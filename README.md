@@ -1,4 +1,4 @@
-# MSitAE Data Processing Pipeline (AE1)
+# MSitAE Data Processing Pipeline
 
 A reusable Python library for loading, cleaning, analysing, and visualising NHS England **Monthly Situation Report - A&E (MSitAE)** data (2024–25). The pipeline is scoped for an **NHS performance analyst** who needs comparable A&E metrics across time and providers without rewriting workflows for each table.
 
@@ -56,12 +56,12 @@ jupyter notebook notebook.ipynb
 Each workflow follows the same stages: **load → configure preprocessing → run pipeline → analyse → visualise**.
 
 ```python
-from AE1.main.loaders import CSVAELoader
-from AE1.main.preprocessing import FixColumnTypes, DropMissingValues
-from AE1.main.config import PipelineConfig
-from AE1.main.pipeline import DataProcessingPipeline
-from AE1.main.analysis import AEAnalysis
-from AE1.main.visualisation import AEVisualiser
+from main.loaders import CSVAELoader
+from main.preprocessing import FixColumnTypes, DropMissingValues
+from main.config import PipelineConfig
+from main.pipeline import DataProcessingPipeline
+from main.analysis import AEAnalysis
+from main.visualisation import AEVisualiser
 
 # 1. Load
 loader = CSVAELoader(file_path="data/AE2425_ECDS_MSitAE_Tables - Table 4.csv")
@@ -96,7 +96,7 @@ Table-specific type dictionaries and step sequences differ per dataset. **Config
 ## Project structure
 
 ```
-AE1/
+NHS-AE-DataProcessing-Pipeline/
 ├── AE1/                  # Package entry point (re-exports main modules)
 ├── main/
 │   ├── loaders.py        # CSV loading and metadata stripping
